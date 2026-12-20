@@ -1,0 +1,29 @@
+region   = "us-east-2"
+name     = "finance-erp-prod"
+vpc_cidr = "10.20.0.0/20"
+
+# From earlier stacks
+transit_gateway_id  = "tgw-<from-03-network-output>"
+flow_log_bucket_arn = "arn:aws:s3:::example-org-logs-<log-archive-account-id>-us-east-2"
+
+onprem_cidrs = ["10.200.0.0/16"]
+
+oracle = {
+  engine         = "oracle-ee-cdb"
+  license_model  = "bring-your-own-license"
+  instance_class = "db.r6i.xlarge"
+  db_name        = "FINPROD"
+}
+
+migration = {
+  source_service_name = "FINPRD.example.internal"
+  source_secret_arn   = "arn:aws:secretsmanager:us-east-2:<workload-account-id>:secret:finance-erp/dms-source-<suffix>"
+  target_secret_arn   = "arn:aws:secretsmanager:us-east-2:<workload-account-id>:secret:finance-erp/dms-target-<suffix>"
+  schemas             = ["GL", "AP", "AR"]
+  migration_type      = "full-load-and-cdc" # or "cdc" after a Data Pump load
+  cdc_start_position  = null                # e.g. "scn:123456789" with migration_type = "cdc"
+  land_in_data_lake   = true
+}
+
+monthly_budget_usd  = 6000
+budget_alert_emails = ["finance-it-cloud@example.com"]

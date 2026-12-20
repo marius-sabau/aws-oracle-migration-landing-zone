@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "NoPathToCorporateNetwork",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:CreateTransitGatewayVpcAttachment",
+        "ec2:AcceptTransitGatewayVpcAttachment",
+        "ec2:CreateVpnConnection",
+        "directconnect:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NoLongTermCommitments",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:PurchaseReservedInstancesOffering",
+        "ec2:PurchaseHostReservation",
+        "rds:PurchaseReservedDBInstancesOffering",
+        "savingsplans:CreateSavingsPlan",
+        "dms:PurchaseReservedReplicationInstancesOffering"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

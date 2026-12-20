@@ -1,0 +1,8 @@
+region             = "us-east-2"
+name_prefix        = "example"
+allowed_regions    = ["us-east-2", "us-east-1"]
+platform_role_name = "platform-terraform"
+
+# From stacks/01-log-archive outputs
+log_bucket_name = "example-org-logs-<log-archive-account-id>-us-east-2"
+log_kms_key_arn = "arn:aws:kms:us-east-2:<log-archive-account-id>:key/<key-id>"

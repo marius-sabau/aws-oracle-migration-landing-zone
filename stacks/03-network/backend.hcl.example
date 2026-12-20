@@ -1,0 +1,6 @@
+# terraform init -backend-config=backend.hcl
+bucket       = "example-tfstate-us-east-2" # state bucket in the shared services account
+key          = "landing-zone/03-network.tfstate"
+region       = "us-east-2"
+encrypt      = true
+use_lockfile = true # S3-native state locking, no DynamoDB table needed

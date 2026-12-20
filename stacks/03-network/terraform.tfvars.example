@@ -1,0 +1,22 @@
+region          = "us-east-2"
+name_prefix     = "example"
+azs             = ["us-east-2a", "us-east-2b", "us-east-2c"]
+egress_vpc_cidr = "10.10.0.0/22"
+
+# From earlier stacks
+share_with_ou_arns  = ["arn:aws:organizations::<management-account-id>:ou/o-<org-id>/ou-<workloads-ou-id>"]
+flow_log_bucket_arn = "arn:aws:s3:::example-org-logs-<log-archive-account-id>-us-east-2"
+
+# Data center VPN (documentation addresses: replace with the real customer gateway)
+vpn = {
+  customer_gateway_ip = "203.0.113.10"
+  bgp_asn             = 65010
+}
+
+# Second pass, after each workload stack is applied
+workload_attachments = {
+  finance-erp-prod = {
+    attachment_id = "tgw-attach-<from-04-workload-output>"
+    segment       = "prod"
+  }
+}

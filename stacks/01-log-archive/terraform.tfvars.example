@@ -1,0 +1,4 @@
+region             = "us-east-2"
+name_prefix        = "example"
+log_retention_days = 2557
+object_lock_days   = 365
